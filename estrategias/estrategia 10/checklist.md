@@ -2,7 +2,7 @@
 
 ## Soporte 15M + cuña 5M + estructura 1M (US100): checklist de una página
 
-Versión del 11/12/2026. Testeada en backtest (5 años de Exness, en muestra), no validada. No se opera: se observa y se anota en Oportunidades. Compra; la venta es el espejo (resistencia, cuña ascendente, máximo más bajo en 1M). Pivotes de 3 velas a cada lado en 15M, 5M y 1M. Velas cerradas.
+Versión del 11/12/2026. Testeada en backtest (5 años de Exness, en muestra), no validada. Vigente: se opera en demo desde el 11/12/2026 (reemplaza a la v1). Compra; la venta es el espejo (resistencia, cuña ascendente, máximo más bajo en 1M). Pivotes de 3 velas a cada lado en 15M, 5M y 1M. Velas cerradas.
 
 Reglas completas: [README.md](README.md).
 
@@ -39,7 +39,7 @@ Reglas completas: [README.md](README.md).
 | Objetivo | Entrada + 2 × (entrada − stop) | Entrada 27.127,64 → 27.478,03 |
 | Lote (USD 10) | 10 / (entrada − stop) | 10 / 175,2 = 0,057 → 0,05 |
 
-### 6 · Al anotarla en Oportunidades
+### 6 · Al anotarla en la planilla
 
 - [ ] ID (fecha-número), hora, compra o venta, A, B, mínimo del retroceso, entrada, stop, objetivo
 - [ ] Resultado en R (2, −1) y cuánto tardó · capturas de 15M, 5M y 1M con el ID
@@ -51,7 +51,7 @@ Compras 123 operaciones, 39,8% ganadoras, factor 1,32 sin costos / 1,21 con spre
 
 ### Cuándo no
 
-Sin soporte medible · impulso que no es el primero o menor a 1,5 ATR · retroceso que no llegó al 38,2% o pasó el 61,8% · líneas paralelas · ruptura sin estructura en 1M · más de 4 h desde B o más de 60 min desde la ruptura · cerca de noticias.
+Sin soporte medible · impulso que no es el primero o menor a 1,5 ATR · retroceso que no llegó al 38,2% o pasó el 61,8% · líneas paralelas · ruptura sin estructura en 1M · más de 4 h desde B o más de 60 min desde la ruptura · 15 minutos antes o después de datos importantes (ver agente de Noticias).
 
 ---
 
