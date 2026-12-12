@@ -1,63 +1,41 @@
 # Registro de estrategias de Scalping
 
-Estrategias del agente de Scalping, especializado en USTECH / US100. Cada estrategia se registra con el formato de abajo, copiando la plantilla. No se borran: si una cambia, se agrega una versión nueva y la anterior pasa a descartada.
+Estrategias que diseña el agente de Scalping (skill `trading-scalping`). Cada estrategia se registra copiando la plantilla de abajo, que es el formato del skill. No se borran: si una cambia, se agrega una versión nueva (v1.1, v1.2...) y la anterior pasa a descartada. Un solo cambio por versión, así se sabe qué causó la diferencia.
 
-**Estados posibles:** en prueba, vigente, descartada.
+**Estados posibles:** idea, en backtest, en replay, en demo, descartada.
+
+Hasta los meses 7 y 8 del plan (prueba de scalping en 1 minuto), ninguna estrategia pasa a demo: todo va a backtest y replay.
 
 ---
 
 ## Plantilla
 
 ```markdown
-## <Nombre de la estrategia> · vN
+## S-<número> · <nombre corto> · v1.0
 
+- **ID:** S-<número> · **Versión:** v1.0 · **Activo:** US100 · **Estado:** idea / en backtest / en replay / en demo / descartada
 - **Fecha:** AAAA-MM-DD
-- **Estado:** en prueba / vigente / descartada
-- **Activo:** USTECH / US100
-- **Sesión y horario (hora argentina):**
+- **Hipótesis:** por qué debería funcionar.
+- **Horario:** ventana en hora argentina.
+- **Marcos temporales:** contexto / setup / gatillo.
+- **Contexto:** condición medible para operar o no operar.
+- **Setup:** condiciones medibles (sí/no).
+  1. [ ] 
+  2. [ ] 
+  3. [ ] 
+- **Gatillo de entrada:** exacto.
+- **Stop:** dónde y por qué, en puntos.
+- **Objetivo y gestión:** R esperado, parciales, break-even (reglas fijas).
+- **Invalidación:** qué anula el setup antes de entrar.
+- **Costos:** spread típico en ese horario y % del stop (más de 10%: aviso; más de 20%: se descarta o se agranda el marco temporal).
+- **Muestra mínima:** operaciones antes de concluir (nunca menos de 30).
+- **Métrica de éxito:** expectativa en R, tasa de acierto, máximo drawdown en R.
+- **Cómo sabríamos que no funciona:** criterio concreto de descarte.
 
-### 1. Análisis multitemporal
-| Temporalidad | Qué se mira | Qué tiene que pasar |
-|---|---|---|
-| 4H | Contexto general y zonas clave | |
-| 1H | Estructura y tendencia | |
-| 15M | Sesgo operativo | |
-| 5M | Zona de entrada | |
-| 1M | Gatillo | |
+Siempre excluye las ventanas de no operar del agente de Noticias y respeta los topes del agente de Riesgo y capital.
 
-### 2. Sesgo
-- **Alcista si:**
-- **Bajista si:**
-- **Sin sesgo claro:** no se opera.
-
-### 3. Identificación de patrones
-- **Patrón:**
-- **Cómo se reconoce:**
-- **Qué lo invalida:**
-
-### 4. Checklist de pasos
-1. [ ] 
-2. [ ] 
-3. [ ] 
-4. [ ] 
-5. [ ] 
-
-Si falta un paso, no hay operación.
-
-### 5. Gatillo
-- **Temporalidad:**
-- **Condición exacta de entrada:**
-- **Stop loss:**
-- **Salidas:**
-
-### 6. Cuándo no operar
-- Fuera del horario definido.
-- Antes y después de noticias de alto impacto (ver agente de Noticias).
-- Topes diarios alcanzados (ver agente de Riesgo y capital).
-- 
-
-### 7. Historial de cambios
-- AAAA-MM-DD: <qué cambió y por qué>.
+### Historial de cambios
+- AAAA-MM-DD · v1.0: <qué cambió y por qué>.
 ```
 
 ---
