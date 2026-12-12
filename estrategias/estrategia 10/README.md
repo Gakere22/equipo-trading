@@ -2,7 +2,7 @@
 
 ## Rebote en soporte con cuña en 5M y estructura en 1M (US100, compras y ventas)
 
-> **Estado: TESTEADA EN BACKTEST, NO VALIDADA.** Se probó en Python con 5 años de tus precios de Exness (USTECm, 1M y 5M, octubre 2021 a diciembre 2026), con el spread de MT5 incluido. Dio factor 1,35 con spread en 247 operaciones, pero todo es en muestra: las reglas se eligieron mirando esos mismos datos. No se opera con plata. Se observa en demo y se anota en la pestaña Oportunidades hasta juntar casos nuevos.
+> **Estado: VIGENTE, SE OPERA EN DEMO desde el 11/12/2026 (reemplaza a la v1). TESTEADA EN BACKTEST, NO VALIDADA.** Se probó en Python con 5 años de tus precios de Exness (USTECm, 1M y 5M, octubre 2021 a diciembre 2026), con el spread de MT5 incluido. Dio factor 1,35 con spread en 247 operaciones, pero todo es en muestra: las reglas se eligieron mirando esos mismos datos. No se opera con plata: solo en demo, con las reglas de riesgo del plan. Cada operación se anota hasta juntar 30 casos nuevos.
 
 Diseñada por vos el 11/12/2026: soporte en 15M, primer impulso, retroceso entre 38,2% y 61,8%, cuña en 5M y estructura en 1M. La versión de venta es el espejo. La teoría de base (Fibonacci, soportes y resistencias, cuñas, estructura de Dow) está en el Tema Acción del precio; acá van solo las reglas. Horarios en hora argentina. Se supone 1 contrato = USD 1 por punto.
 
@@ -90,7 +90,7 @@ Script de Python con tus datos de MT5: USTECm en 1M (1.766.955 velas) y en 5M, d
 ## 5. Cómo practicarla
 
 1. Cargá el Pine 10 en un gráfico de 1M del US100. La tabla de arriba a la derecha te dice si hay un setup de compra o de venta activo y en qué paso está.
-2. Cuando aparezca una entrada (C10 o V10), no la operes: anotala en la pestaña Oportunidades con ID, hora, A, B, mínimo del retroceso, entrada, stop, objetivo y resultado en R.
+2. Cuando aparezca una entrada (C10 o V10), operala en demo con USD 10 de riesgo, sin operar 15 minutos antes ni después de datos importantes, y anotala en la planilla con ID, hora, A, B, mínimo del retroceso, entrada, stop, objetivo y resultado en R.
 3. Sacá captura de 15M, 5M y 1M y guardalas en "Capturas de operaciones" con el ID.
 4. Cuando tengas 30 casos nuevos (desde el 11/12/2026), comparamos su factor con el 1,35 del backtest. Si da 1,3 o más con costos, se puede pensar en operarla en demo con su horario.
 
@@ -137,3 +137,7 @@ Script de Python con tus datos de MT5: USTECm en 1M (1.766.955 velas) y en 5M, d
 ---
 
 *Estrategias de scalping · Material de estudio · Plan de capacitación v2. Convertido a Markdown desde "10 Soporte 15M, cuña 5M y estructura 1M - material de estudio.pdf" (11/12/2026) sin cambios en las reglas.*
+
+## Historial de cambios
+- 2026-12-11: Versión original (convertida del PDF).
+- 2026-12-12: Pasa a vigente y se opera en demo desde el 11/12/2026, en reemplazo de la v1. Se agrega la regla de noticias: no se opera 15 minutos antes ni después de datos importantes. Las reglas de entrada, stop y objetivo no cambian.
