@@ -68,3 +68,41 @@ Venta: espejo (resistencia de 15M, cuña ascendente en 5M, máximo más bajo en 
 
 ### Historial de cambios
 - 2026-12-11 · v1.0: Se registra la estrategia 10 como S-1. Pasa a ser la estrategia vigente y se opera en demo. Backtest en muestra, sin validar fuera de muestra.
+
+## S-2 · Ruptura de la banda de ruido con tendencia en 5M · v1.0
+
+- **ID:** S-2 · **Versión:** v1.0 · **Activo:** US100 (USTECm en Exness) · **Estado:** idea
+- **Fecha:** 2026-12-12
+- **Fuente:** PDF de un espectador del canal Algovibes, "The Strategy I Couldn't Break: NAS100 intraday trend following" (28/11/2026), mostrado en el video de Algovibes de diciembre 2026. Réplica independiente con datos de CFD NAS100: [github.com/Darthh/NasdaqBacktests](https://github.com/Darthh/NasdaqBacktests) (publicada del 7 al 10/12/2026). No leímos el PDF original: todo sale de la réplica.
+- **Hipótesis:** el Nasdaq tiene días de tendencia intradía. Cuando el precio se aleja de la apertura de las 09:30 NY más de lo que se movió "normalmente" a esa misma hora en las últimas 14 sesiones, y además el movimiento es eficiente (poco zigzag), es más probable que siga que que vuelva. Se gana con pocas operaciones grandes (seguimiento con stop móvil), no con alta tasa de acierto.
+- **Horario:** entradas de 09:40 a 15:00 hora de Nueva York = 11:40 a 17:00 ART (con horario de invierno de EE. UU.; desde marzo, 10:40 a 16:00 ART). Cierre forzado a las 15:55 NY = 17:55 ART. ⚠️ Choca con las reglas de gestión vigentes (entradas 11:45 a 13:45 ART, cierre por tiempo 15:45 ART): ver ambigüedades.
+- **Marcos temporales:** contexto, setup y gatillo en 5M (el contexto de "ruido" usa la apertura diaria de las 09:30 NY).
+- **Contexto:** se opera solo dentro del horario y fuera de las ventanas de no operar del agente de Noticias. Una posición por vez.
+- **Setup (compra; venta es espejo), todo sobre una vela de 5M cerrada:**
+  1. [ ] Cierre > EMA 16 y EMA 16 actual > EMA 16 de 3 velas antes.
+  2. [ ] Cierre > máximo más alto de las 8 velas anteriores.
+  3. [ ] ER20 > 0,40. ER20 = |cierre − cierre de hace 20 velas| ÷ suma de los 20 movimientos absolutos de cierre a cierre.
+  4. [ ] Cierre > banda superior de ruido. m = promedio, en las 14 sesiones completas anteriores, de |cierre a esa misma hora ÷ apertura 09:30 − 1|. O = apertura 09:30 de hoy, P = cierre 16:00 NY de la sesión anterior. Banda superior = máx(O, P) × (1 + m); banda inferior = mín(O, P) × (1 − m).
+- **Gatillo de entrada:** a mercado en la apertura de la vela siguiente a la vela de señal.
+- **Stop:** inicial a 2 × ATR14 (5M) desde la entrada. Después, stop móvil a 3,5 × ATR14 detrás del mejor precio desde la entrada; se actualiza al cierre de cada vela de 5M y solo se acerca. En 2026 (USTECm, 09:40 a 15:00 NY) el ATR14 de 5M tuvo mediana 40 puntos (p25 28, p75 55): stop inicial típico de 56 a 110 puntos, mediana 80.
+- **Objetivo y gestión:** sin objetivo fijo. Sale por stop móvil o por tiempo a las 15:55 NY. Sin parciales ni break-even. Después de cerrar, se rearma con una vela de 5M que cierre dentro de la banda, o al día siguiente.
+- **Invalidación:** la señal no vale si la vela siguiente abre fuera del horario de entradas o dentro de una ventana de no operar; si ya hay una posición abierta; si no se rearmó desde la última operación.
+- **Costos:** spread mediano de USTECm en 2026 (export MT5): 2,1 puntos de 09:40 a 10:30 NY y 1,9 puntos después. Con stop mediano de 80 puntos es 2 a 3% del stop: bien debajo del 10%. La réplica mide 3,4 puntos de spread en la primera hora con otro proveedor; con 2 a 3 puntos fijos todo el día el resultado casi no cambia.
+- **Evidencia publicada (no propia):** réplica 2020-2025 con costos de spread: 846 operaciones, 36,3% ganadoras, ganancia media 1,85R, pérdida media 0,83R, +0,144R por operación, factor 1,27, caída máxima 18,2R. Con 1 punto de deslizamiento por lado: factor 1,20. 2026 hasta el 13/11: +26,2R, factor 1,45, caída máxima 23,3R; el autor aclara que parte de 2026 se vio antes de congelar las reglas, así que no es fuera de muestra limpio.
+- **Muestra mínima:** backtest propio con datos de Exness 2021-2026 (más de 500 operaciones esperadas) y después 30 operaciones en replay.
+- **Métrica de éxito:** en el backtest propio con spread de Exness: expectativa > +0,10R, factor ≥ 1,2, caída máxima ≤ 25R, y resultado positivo en el tramo fuera de muestra que defina el agente de Estrategias.
+- **Cómo sabríamos que no funciona:** si con datos de Exness el factor con costos da menos de 1,1, o el tramo fuera de muestra da negativo, se descarta. También se descarta si, al recortarla a la ventana de Nahuel, la expectativa cae a cero o menos.
+
+**Partes ambiguas o no probables tal como están:**
+- No leímos el PDF original; solo la réplica. La propia réplica cita parámetros "originales" EMA 20 y 10 velas, distintos de EMA 16 y 8 velas de las reglas base, sin explicarlo.
+- El marco del ATR14 no está dicho explícitamente; se asume 5M porque los filtros corren en 5M.
+- La réplica no tiene tope de operaciones por día. Las reglas de riesgo del equipo (máximo 3 por día, 2 pérdidas seguidas terminan la sesión) cambian la secuencia de operaciones y hay que backtestearlas así.
+- El horario de la estrategia (entradas hasta 17:00 ART, cierre 17:55 ART) no entra en la ventana de Nahuel (entradas 11:45 a 13:45, cierre 15:45). Recortarla es otra estrategia y hay que probarla aparte; la réplica muestra que mover el horario cambia el resultado.
+- No es scalping en sentido estricto: es seguimiento de tendencia intradía en 5M con salidas de horas. La anotamos acá porque es intradía en US100 con reglas medibles.
+- Con stop mediano de 80 puntos y USD 10 de riesgo, el agente de Riesgo tiene que confirmar si el lote mínimo de USTECm alcanza para no arriesgar de más (si el lote mínimo implica más de USD 10, no se puede operar ese día).
+- Los datos de la réplica tienen huecos (111 sesiones de 2023 sin datos) y rellenos de otro proveedor.
+
+Siempre excluye las ventanas de no operar del agente de Noticias y respeta los topes del agente de Riesgo y capital.
+
+### Historial de cambios
+- 2026-12-12 · v1.0: Se registra como idea desde la búsqueda semanal del sábado. Pendiente: auditoría del agente de Estrategias y lote del agente de Riesgo.
